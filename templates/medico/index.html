@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Listado de Personal Médico</h2>
+    <a href="{{ url_for('medico_view.crear_medico') }}" class="btn btn-success">+ Registrar Médico</a>
+</div>
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Especialidad</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for medico in medicos %}
+                <tr>
+                    <td>{{ medico.id_medico }}</td>
+                    <td><strong>{{ medico.nombre }}</strong></td>
+                    <td><span class="badge bg-info text-dark">{{ medico.especialidad }}</span></td>
+                    <td>{{ medico.telefono }}</td>
+                    <td>{{ medico.correo }}</td>
+                    <td>
+                        <a href="{{ url_for('medico_view.editar_medico', id_medico=medico.id_medico) }}" class="btn btn-sm btn-warning">Editar</a>
+                        <a href="{{ url_for('medico_view.eliminar_medico', id_medico=medico.id_medico) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro que deseas eliminar este registro?')">Eliminar</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-3">No hay médicos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

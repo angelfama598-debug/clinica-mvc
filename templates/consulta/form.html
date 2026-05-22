@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header {{ 'bg-success text-white' if action == 'Crear' else 'bg-warning text-dark' }}">
+                <h4>{{ action }} Consulta Médica</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Paciente Asignado</label>
+                            <select name="id_paciente" class="form-select" required>
+                                <option value="">-- Seleccionar Paciente --</option>
+                                {% for p in pacientes %}
+                                    <option value="{{ p.id_paciente }}" {{ 'selected' if consulta and consulta.id_paciente == p.id_paciente }}>
+                                        {{ p.nombre }} (Edad: {{ p.edad }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Médico de Turno</label>
+                            <select name="id_medico" class="form-select" required>
+                                <option value="">-- Seleccionar Médico --</option>
+                                {% for m in medicos %}
+                                    <option value="{{ m.id_medico }}" {{ 'selected' if consulta and consulta.id_medico == m.id_medico }}>
+                                        Dr(a). {{ m.nombre }} - {{ m.especialidad }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fecha de la Atención</label>
+                        <input type="date" name="fecha" value="{{ consulta.fecha.strftime('%Y-%m-%d') if consulta else '' }}" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Diagnóstico Clínico</label>
+                        <textarea name="diagnostico" class="form-control" rows="3" required>{{ consulta.diagnostico if consulta else '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tratamiento / Receta Médica</label>
+                        <textarea name="tratamiento" class="form-control" rows="3" required>{{ consulta.tratamiento if consulta else '' }}</textarea>
+                    </div>
+
+                    <button type="submit" class="btn {{ 'btn-primary' if action == 'Crear' else 'btn-success' }} w-100">
+                        {{ action }} Registro Clínico
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

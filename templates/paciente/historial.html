@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('paciente_view.listar_pacientes') }}" class="btn btn-secondary">← Volver a Pacientes</a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">📋 Panel Administrativo del Paciente</h4>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Nombre Completo:</strong> {{ paciente.nombre }}</p>
+                <p><strong>Edad:</strong> {{ paciente.edad }} años</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Dirección:</strong> {{ paciente.direccion }}</p>
+                <p><strong>Teléfono de Contacto:</strong> {{ paciente.telefono }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mb-3">📜 Historial Clínico de Consultas</h3>
+{% for con in historial %}
+<div class="card border-start border-info border-4 shadow-sm mb-3">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <h5 class="text-info">📅 Consulta: {{ con.fecha.strftime('%d/%m/%Y') }}</h5>
+            <small class="text-muted">Atendido por: <strong>Dr(a). {{ con.medico.nombre }}</strong> ({{ con.medico.especialidad }})</small>
+        </div>
+        <hr class="my-2">
+        <p><strong>Diagnóstico:</strong> {{ con.diagnostico }}</p>
+        <p class="mb-0"><strong>Tratamiento prescrito:</strong> <span class="text-success">{{ con.tratamiento }}</span></p>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning text-center">Este paciente no registra consultas médicas previas en el sistema.</div>
+{% endfor %}
+
+{% endblock %}
